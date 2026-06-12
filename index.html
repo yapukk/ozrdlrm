@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özür Dilerim</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    background:#ffd9ec;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.container{
+    text-align:center;
+    z-index:10;
+    background:rgba(255,255,255,0.3);
+    backdrop-filter:blur(8px);
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 0 20px rgba(255,105,180,0.2);
+}
+
+h1{
+    color:#ff4f9d;
+    margin-bottom:20px;
+    font-size:3rem;
+}
+
+.poem{
+    color:#7a3d5c;
+    font-size:1.3rem;
+    line-height:1.8;
+}
+
+.heart{
+    position:absolute;
+    bottom:-50px;
+    color:#ff69b4;
+    animation:fly linear infinite;
+    user-select:none;
+}
+
+@keyframes fly{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Özür Dilerim ❤️</h1>
+
+    <div class="poem">
+        Bazen kırar insan en çok değer verdiğini,<br>
+        Düşünmeden söyler sözlerini.<br><br>
+
+        Eğer kalbini incittiysem affet beni,<br>
+        Çünkü üzmek değildi hiç niyetim seni.<br><br>
+
+        Her kalp hata yapar bazen fark etmeden,<br>
+        Ama pişmanlığım gerçek, bunu bil içten.<br><br>
+
+        Umarım bir gün tebessümle bakarsın bana,<br>
+        Çünkü hâlâ çok değerlisin gözümde daima. ❤️
+    </div>
+</div>
+
+<script>
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts=["❤","💖","💕","💗","💓"];
+    heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*35)+"px";
+    heart.style.animationDuration=(4+Math.random()*6)+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },10000);
+}
+
+setInterval(createHeart,250);
+</script>
+
+</body>
+</html>
